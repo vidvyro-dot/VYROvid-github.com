@@ -1,0 +1,748 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="VYRO is a creative digital studio helping brands stand out through premium content, video editing and social media design.">
+<title>VYRO — Make Your Brand Matter</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080808;
+  --surface: #111111;
+  --white: #f5f5f2;
+  --muted: #999999;
+  --border: #292929;
+  --font: 'DM Sans', sans-serif;
+  --serif: 'Playfair Display', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+button { font-family: inherit; cursor: pointer; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+header {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,8,8,.94);
+  backdrop-filter: blur(12px);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  color: #bcbcbc;
+  font-size: 13px;
+}
+
+.nav-links a:hover { color: white; }
+
+.btn {
+  display: inline-block;
+  padding: 14px 25px;
+  background: var(--white);
+  color: #080808;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .25s;
+  border: 1px solid var(--white);
+}
+
+.btn:hover {
+  background: transparent;
+  color: white;
+}
+
+.menu-btn {
+  display: none;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 26px;
+}
+
+.hero {
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  padding: 100px 0;
+  background: radial-gradient(ellipse at 80% 40%, #292929 0%, transparent 45%);
+}
+
+.eyebrow {
+  color: #aaaaaa;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(52px, 9vw, 108px);
+  line-height: 1.04;
+  letter-spacing: -5px;
+  max-width: 950px;
+  margin: 27px 0;
+}
+
+.hero h1 span {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 450px;
+  margin-bottom: 35px;
+  font-size: 15px;
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.text-link {
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #777;
+  padding-bottom: 5px;
+}
+
+.section { padding: 110px 0; }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: clamp(36px, 6vw, 62px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  max-width: 720px;
+  margin-bottom: 22px;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 550px;
+  font-size: 14px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 55px;
+}
+
+.service-card {
+  border: 1px solid var(--border);
+  padding: 35px 28px;
+  min-height: 240px;
+  transition: .3s;
+  background: #0d0d0d;
+}
+
+.service-card:hover {
+  background: #191919;
+  transform: translateY(-5px);
+}
+
+.service-number {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 35px;
+}
+
+.service-card h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.portfolio { background: #101010; }
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 50px;
+}
+
+.project {
+  overflow: hidden;
+  background: #181818;
+}
+
+.project img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%);
+  transition: .5s;
+}
+
+.project:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.04);
+}
+
+.project-info { padding: 20px; }
+
+.project-info h3 { font-size: 17px; }
+
+.project-info p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.project-note {
+  color: #777;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 55px;
+}
+
+.price-card {
+  padding: 35px 27px;
+  border: 1px solid var(--border);
+  background: #0d0d0d;
+}
+
+.price-card.featured {
+  background: #f3f3ef;
+  color: #090909;
+}
+
+.price-card .plan {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.price {
+  font-size: 43px;
+  font-weight: 800;
+  margin: 20px 0 5px;
+}
+
+.price small {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.price-card .detail {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.featured .detail { color: #666; }
+
+.price-card ul {
+  list-style: none;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.price-card li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.featured li { border-color: #ccc; }
+
+.price-card .btn {
+  width: 100%;
+  text-align: center;
+}
+
+.featured .btn {
+  background: #080808;
+  color: white;
+  border-color: #080808;
+}
+
+.about { background: #101010; }
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about-visual {
+  min-height: 350px;
+  background: radial-gradient(circle at center, #444 0%, #171717 50%, #090909 100%);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+}
+
+.about-visual span {
+  font-size: 70px;
+  letter-spacing: 10px;
+  font-weight: 800;
+}
+
+.about p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+.contact {
+  text-align: center;
+  padding: 140px 0;
+}
+
+.contact .section-title {
+  margin: auto;
+  max-width: 850px;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 20px auto 35px;
+  max-width: 500px;
+  font-size: 14px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s, transform .7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 84px;
+    left: 0;
+    width: 100%;
+    background: #101010;
+    flex-direction: column;
+    padding: 30px 5%;
+    gap: 22px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active { display: flex; }
+
+  .menu-btn { display: block; }
+
+  .nav-contact { display: none; }
+
+  .services, .pricing-grid { grid-template-columns: 1fr; }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero { min-height: 590px; }
+
+  .hero h1 { letter-spacing: -3px; }
+}
+
+@media(max-width: 500px) {
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .section { padding: 80px 0; }
+  .contact { padding: 100px 0; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">VYRO.</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+
+      <a href="#contact" class="btn nav-contact">LET'S TALK ↗</a>
+
+      <button class="menu-btn" id="menuBtn"
+        aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container reveal">
+    <div class="eyebrow">Independent Creative Studio · Saudi Arabia</div>
+
+    <h1>MAKE YOUR<br>
+      BRAND <span>MATTER.</span>
+    </h1>
+
+    <p>
+      We create meaningful digital content that captures attention,
+      builds identity and helps businesses stand out.
+    </p>
+
+    <div class="hero-bottom">
+      <a href="#contact" class="btn">START A PROJECT ↗</a>
+      <a href="#work" class="text-link">EXPLORE OUR WORK ↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container reveal">
+    <div class="section-label">01 — What we do</div>
+    <h2 class="section-title">CREATIVITY WITH A PURPOSE.</h2>
+
+    <p class="section-description">
+      Every detail matters. We help businesses communicate
+      their value through thoughtful digital content.
+    </p>
+
+    <div class="services">
+      <article class="service-card">
+        <div class="service-number">01 / VIDEO</div>
+        <h3>Video Editing</h3>
+        <p>Short-form promotional videos, engaging reels,
+        subtitles and polished visual storytelling.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">02 / DESIGN</div>
+        <h3>Social Media Design</h3>
+        <p>Professional posts, stories and visual content
+        that make your brand recognizable.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">03 / STRATEGY</div>
+        <h3>Content Packages</h3>
+        <p>Organized content plans designed to give
+        your business a consistent online presence.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section portfolio" id="work">
+  <div class="container reveal">
+    <div class="section-label">02 — Selected concepts</div>
+    <h2 class="section-title">DESIGNED TO STAND OUT.</h2>
+
+    <p class="section-description">
+      A preview of the visual direction we can create for brands.
+    </p>
+
+    <div class="portfolio-grid">
+      <article class="project">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900"
+          alt="Minimal product branding concept">
+        <div class="project-info">
+          <h3>Brand Identity</h3>
+          <p>Branding · Creative Direction</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
+          alt="Restaurant content concept">
+        <div class="project-info">
+          <h3>Hospitality Content</h3>
+          <p>Photography · Social Media</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900"
+          alt="Watch product visual concept">
+        <div class="project-info">
+          <h3>Product Promotion</h3>
+          <p>Product Visuals · Advertising</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900"
+          alt="Fitness studio content concept">
+        <div class="project-info">
+          <h3>Fitness Content</h3>
+          <p>Creative Content · Branding</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="project-note">
+      These are visual inspiration examples, not completed client projects.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="container reveal">
+    <div class="section-label">03 — Investment</div>
+    <h2 class="section-title">SIMPLE. TRANSPARENT. VALUABLE.</h2>
+
+    <p class="section-description">
+      Flexible starting packages for businesses looking
+      to improve their digital presence.
+    </p>
+
+    <div class="pricing-grid">
+
+      <article class="price-card">
+        <div class="plan">STARTER</div>
+        <div class="price">100 <small>SAR</small></div>
+        <p class="detail">Perfect for getting started.</p>
+
+        <ul>
+          <li>2 edited short videos</li>
+          <li>Basic subtitles</li>
+          <li>One revision per video</li>
+          <li>Digital delivery</li>
+        </ul>
+
+        <a href="#contact" class="btn">GET STARTED ↗</a>
+      </article>
+
+      <article class="price-card featured">
+        <div class="plan">GROWTH — POPULAR</div>
+        <div class="price">200 <small>SAR</small></div>
+        <p class="detail">For businesses ready to grow.</p>
+
+        <ul>
+          <li>4 edited short videos</li>
+          <li>Professional subtitles</li>
+          <li>Basic transitions</li>
+          <li>One revision per video</li>
+          <li>Digital delivery</li>
+        </ul>
+
+        <a href="#contact" class="btn">GET STARTED ↗</a>
+      </article>
+
+      <article class="price-card">
+        <div class="plan">WEEKLY</div>
+        <div class="price">250 <small>SAR</small></div>
+        <p class="detail">For consistent content.</p>
+
+        <ul>
+          <li>4 edited short videos</li>
+          <li>4 social media story designs</li>
+          <li>Professional subtitles</li>
+          <li>One revision per item</li>
+          <li>Digital delivery</li>
+        </ul>
+
+        <a href="#contact" class="btn">GET STARTED ↗</a>
+      </article>
+
+    </div>
+
+    <p class="project-note">
+      Introductory proposed prices. Final scope and turnaround
+      are agreed before each project.
+    </p>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container about-layout reveal">
+    <div>
+      <div class="section-label">04 — The studio</div>
+      <h2 class="section-title">WE BELIEVE IN THE POWER OF GOOD DESIGN.</h2>
+
+      <p>
+        VYRO is an independent creative studio focused on
+        helping businesses present themselves professionally
+        in the digital world.
+      </p>
+
+      <p>
+        Our approach is simple: understand the brand,
+        create thoughtful content and deliver work
+        that makes an impression.
+      </p>
+
+      <a href="#contact" class="text-link">LET'S CREATE SOMETHING ↗</a>
+    </div>
+
+    <div class="about-visual">
+      <span>V.</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact section" id="contact">
+  <div class="container reveal">
+    <div class="section-label">05 — Start a conversation</div>
+
+    <h2 class="section-title">YOUR NEXT BIG IDEA STARTS HERE.</h2>
+
+    <p>
+      Have a project in mind? Tell us about your business
+      and what you would like to create.
+    </p>
+
+    <a class="btn"
+      href="mailto:vidvyro@gmail.com?subject=VYRO%20Project%20Enquiry">
+      EMAIL VYRO ↗
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <a href="#home" class="logo">VYRO.</a>
+
+    <p>© <span id="year"></span> VYRO STUDIO. ALL RIGHTS RESERVED.</p>
+
+    <a href="#home" class="text-link">BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('active');
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? '×' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  });
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
