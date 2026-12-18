@@ -1,451 +1,400 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="VYRO is a creative digital studio helping brands stand out through premium content, video editing and social media design.">
 <title>VYRO — Make Your Brand Matter</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #080808;
-  --surface: #111111;
-  --white: #f5f5f2;
-  --muted: #999999;
-  --border: #292929;
-  --font: 'DM Sans', sans-serif;
-  --serif: 'Playfair Display', serif;
-}
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: var(--font);
-  line-height: 1.6;
+:root {
+  --black: #080808;
+  --white: #fff;
+  --grey: #a5a5a5;
+  --line: #292929;
 }
 
-a { text-decoration: none; color: inherit; }
+html {
+  scroll-behavior: smooth;
+}
 
-button { font-family: inherit; cursor: pointer; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
 
-.container {
-  width: min(1120px, 90%);
-  margin: auto;
+body.arabic {
+  font-family: 'Cairo', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 header {
-  height: 85px;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,8,8,.94);
-  backdrop-filter: blur(12px);
-}
-
-nav {
+  width: 100%;
+  padding: 24px 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: rgba(8,8,8,.95);
+  backdrop-filter: blur(12px);
+  z-index: 100;
 }
 
 .logo {
-  font-size: 29px;
+  font-size: 28px;
   font-weight: 800;
   letter-spacing: 5px;
 }
 
-.nav-links {
+nav {
   display: flex;
-  gap: 32px;
-  list-style: none;
-  color: #bcbcbc;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
   font-size: 13px;
+  color: #ccc;
+  transition: .3s;
 }
 
-.nav-links a:hover { color: white; }
+nav a:hover {
+  color: white;
+}
 
-.btn {
-  display: inline-block;
-  padding: 14px 25px;
-  background: var(--white);
-  color: #080808;
+.language-button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 10px 16px;
   font-weight: 700;
+  cursor: pointer;
   font-size: 12px;
-  letter-spacing: 1px;
-  transition: .25s;
-  border: 1px solid var(--white);
 }
 
-.btn:hover {
-  background: transparent;
-  color: white;
-}
-
-.menu-btn {
+.menu-button {
   display: none;
-  color: white;
   background: none;
   border: none;
+  color: white;
   font-size: 26px;
+  cursor: pointer;
 }
 
 .hero {
-  min-height: 680px;
+  min-height: 85vh;
   display: flex;
-  align-items: center;
-  padding: 100px 0;
-  background: radial-gradient(ellipse at 80% 40%, #292929 0%, transparent 45%);
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 8%;
+  background:
+    radial-gradient(ellipse at 80% 30%, #242424 0%, transparent 40%);
 }
 
 .eyebrow {
-  color: #aaaaaa;
-  font-size: 11px;
+  color: #aaa;
+  font-size: 12px;
   letter-spacing: 4px;
-  font-weight: 700;
-  text-transform: uppercase;
+  margin-bottom: 25px;
 }
 
 .hero h1 {
-  font-size: clamp(52px, 9vw, 108px);
-  line-height: 1.04;
-  letter-spacing: -5px;
-  max-width: 950px;
-  margin: 27px 0;
-}
-
-.hero h1 span {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-style: italic;
+  font-size: clamp(55px, 10vw, 125px);
+  line-height: .95;
+  letter-spacing: -7px;
+  max-width: 1000px;
+  font-weight: 800;
 }
 
 .hero p {
-  color: var(--muted);
-  max-width: 450px;
-  margin-bottom: 35px;
-  font-size: 15px;
+  color: #aaa;
+  max-width: 520px;
+  line-height: 1.8;
+  margin-top: 30px;
+  font-size: 16px;
 }
 
-.hero-bottom {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  flex-wrap: wrap;
-}
-
-.text-link {
+.primary-button {
+  display: inline-block;
+  background: white;
+  color: black;
+  padding: 17px 28px;
+  font-weight: 700;
   font-size: 12px;
-  letter-spacing: 1px;
-  border-bottom: 1px solid #777;
-  padding-bottom: 5px;
+  margin-top: 35px;
+  transition: .3s;
+  width: fit-content;
 }
 
-.section { padding: 110px 0; }
+.primary-button:hover {
+  background: #ccc;
+  transform: translateY(-3px);
+}
+
+section {
+  padding: 100px 8%;
+  border-top: 1px solid var(--line);
+}
 
 .section-label {
+  color: #888;
   font-size: 11px;
   letter-spacing: 3px;
-  color: var(--muted);
-  text-transform: uppercase;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .section-title {
-  font-size: clamp(36px, 6vw, 62px);
-  line-height: 1.15;
+  font-size: clamp(35px, 6vw, 65px);
   letter-spacing: -2px;
-  max-width: 720px;
-  margin-bottom: 22px;
+  margin-bottom: 50px;
 }
 
-.section-description {
-  color: var(--muted);
-  max-width: 550px;
-  font-size: 14px;
-}
-
-.services {
+.services-grid,
+.pricing-grid,
+.portfolio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-top: 55px;
+  gap: 18px;
 }
 
-.service-card {
-  border: 1px solid var(--border);
-  padding: 35px 28px;
-  min-height: 240px;
+.service,
+.price-card {
+  border: 1px solid var(--line);
+  padding: 35px;
   transition: .3s;
-  background: #0d0d0d;
 }
 
-.service-card:hover {
-  background: #191919;
+.service:hover,
+.price-card:hover {
+  border-color: white;
   transform: translateY(-5px);
 }
 
 .service-number {
-  font-size: 12px;
   color: #777;
-  margin-bottom: 35px;
-}
-
-.service-card h3 {
-  font-size: 21px;
-  margin-bottom: 12px;
-}
-
-.service-card p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.portfolio { background: #101010; }
-
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-  margin-top: 50px;
-}
-
-.project {
-  overflow: hidden;
-  background: #181818;
-}
-
-.project img {
-  width: 100%;
-  aspect-ratio: 16/10;
-  object-fit: cover;
-  display: block;
-  filter: grayscale(100%);
-  transition: .5s;
-}
-
-.project:hover img {
-  filter: grayscale(0%);
-  transform: scale(1.04);
-}
-
-.project-info { padding: 20px; }
-
-.project-info h3 { font-size: 17px; }
-
-.project-info p {
-  color: var(--muted);
   font-size: 12px;
 }
 
-.project-note {
-  color: #777;
-  font-size: 11px;
-  margin-top: 25px;
+.service h3 {
+  font-size: 23px;
+  margin: 45px 0 15px;
 }
 
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 55px;
+.service p,
+.price-card p {
+  color: #999;
+  line-height: 1.8;
+  font-size: 14px;
 }
 
-.price-card {
-  padding: 35px 27px;
-  border: 1px solid var(--border);
-  background: #0d0d0d;
+.portfolio-item {
+  min-height: 260px;
+  background: #171717;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 25px;
+  background-size: cover;
+  background-position: center;
 }
 
-.price-card.featured {
-  background: #f3f3ef;
-  color: #090909;
+.portfolio-item:nth-child(1) {
+  background-image: linear-gradient(0deg, #000 0%, transparent 100%), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900');
 }
 
-.price-card .plan {
+.portfolio-item:nth-child(2) {
+  background-image: linear-gradient(0deg, #000 0%, transparent 100%), url('https://images.unsplash.com/photo-1558655146-d09347e92766?w=900');
+}
+
+.portfolio-item:nth-child(3) {
+  background-image: linear-gradient(0deg, #000 0%, transparent 100%), url('https://images.unsplash.com/photo-1559028012-481c04fa702d?w=900');
+}
+
+.portfolio-item h3 {
+  font-size: 22px;
+}
+
+.portfolio-item span {
+  color: #ccc;
   font-size: 12px;
-  letter-spacing: 2px;
-  font-weight: 700;
+  margin-top: 8px;
+}
+
+.portfolio-note {
+  color: #888;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.price-card h3 {
+  font-size: 22px;
 }
 
 .price {
-  font-size: 43px;
+  font-size: 42px;
   font-weight: 800;
-  margin: 20px 0 5px;
+  margin: 25px 0;
 }
 
 .price small {
   font-size: 13px;
-  font-weight: 400;
+  color: #999;
 }
-
-.price-card .detail {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 25px;
-}
-
-.featured .detail { color: #666; }
 
 .price-card ul {
   list-style: none;
-  font-size: 13px;
-  margin-bottom: 30px;
+  margin-top: 25px;
 }
 
 .price-card li {
-  padding: 9px 0;
-  border-bottom: 1px solid var(--border);
+  color: #bbb;
+  font-size: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.featured li { border-color: #ccc; }
-
-.price-card .btn {
-  width: 100%;
-  text-align: center;
+.featured {
+  background: white;
+  color: black;
 }
 
-.featured .btn {
-  background: #080808;
-  color: white;
-  border-color: #080808;
+.featured p,
+.featured li,
+.featured .price small {
+  color: #555;
 }
 
-.about { background: #101010; }
-
-.about-layout {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 70px;
-  align-items: center;
+.featured li {
+  border-color: #ddd;
 }
 
-.about-visual {
-  min-height: 350px;
-  background: radial-gradient(circle at center, #444 0%, #171717 50%, #090909 100%);
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--border);
-}
-
-.about-visual span {
-  font-size: 70px;
-  letter-spacing: 10px;
-  font-weight: 800;
-}
-
-.about p {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 20px 0;
+.about-text {
+  color: #aaa;
+  max-width: 750px;
+  line-height: 2;
+  font-size: 17px;
 }
 
 .contact {
   text-align: center;
-  padding: 140px 0;
+  background: #f5f5f5;
+  color: black;
+}
+
+.contact .section-label {
+  color: #555;
 }
 
 .contact .section-title {
-  margin: auto;
-  max-width: 850px;
+  margin-bottom: 20px;
 }
 
 .contact p {
-  color: var(--muted);
-  margin: 20px auto 35px;
-  max-width: 500px;
-  font-size: 14px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.contact .primary-button {
+  background: black;
+  color: white;
+  margin: 10px auto;
 }
 
 footer {
-  border-top: 1px solid var(--border);
-  padding: 35px 0;
-}
-
-.footer-content {
+  padding: 30px 8%;
   display: flex;
   justify-content: space-between;
-  align-items: center;
   gap: 20px;
-  flex-wrap: wrap;
+  color: #777;
+  font-size: 12px;
 }
 
-footer p {
-  color: var(--muted);
-  font-size: 11px;
+body.arabic .hero h1,
+body.arabic .section-title {
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .7s, transform .7s;
+body.arabic .eyebrow,
+body.arabic .section-label {
+  letter-spacing: 0;
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+body.arabic .service,
+body.arabic .price-card {
+  text-align: right;
 }
 
-@media(max-width: 800px) {
-  .nav-links {
+@media (max-width: 800px) {
+  header {
+    padding: 20px 6%;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  nav {
     display: none;
     position: absolute;
-    top: 84px;
+    top: 75px;
     left: 0;
     width: 100%;
-    background: #101010;
+    padding: 25px 6%;
+    background: #080808;
+    border-bottom: 1px solid var(--line);
     flex-direction: column;
-    padding: 30px 5%;
-    gap: 22px;
-    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
   }
 
-  .nav-links.active { display: flex; }
+  nav.open {
+    display: flex;
+  }
 
-  .menu-btn { display: block; }
+  body.arabic nav {
+    align-items: flex-end;
+  }
 
-  .nav-contact { display: none; }
-
-  .services, .pricing-grid { grid-template-columns: 1fr; }
-
-  .about-layout {
+  .services-grid,
+  .pricing-grid,
+  .portfolio-grid {
     grid-template-columns: 1fr;
-    gap: 35px;
   }
 
-  .hero { min-height: 590px; }
+  .hero {
+    min-height: 75vh;
+    padding: 80px 6%;
+  }
 
-  .hero h1 { letter-spacing: -3px; }
-}
+  .hero h1 {
+    letter-spacing: -3px;
+  }
 
-@media(max-width: 500px) {
-  .portfolio-grid { grid-template-columns: 1fr; }
-  .section { padding: 80px 0; }
-  .contact { padding: 100px 0; }
-}
+  section {
+    padding: 75px 6%;
+  }
 
-@media(prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+  footer {
+    flex-direction: column;
   }
 }
 </style>
@@ -454,293 +403,195 @@ footer p {
 <body>
 
 <header>
-  <div class="container">
-    <nav>
-      <a href="#home" class="logo">VYRO.</a>
+  <a href="#" class="logo">VYRO.</a>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#work">Our Work</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
+  <button class="menu-button" onclick="toggleMenu()" aria-label="Open menu">☰</button>
 
-      <a href="#contact" class="btn nav-contact">LET'S TALK ↗</a>
+  <nav id="navigation">
+    <a href="#home" data-en="HOME" data-ar="الرئيسية">HOME</a>
+    <a href="#services" data-en="SERVICES" data-ar="خدماتنا">SERVICES</a>
+    <a href="#work" data-en="OUR WORK" data-ar="أعمالنا">OUR WORK</a>
+    <a href="#pricing" data-en="PRICING" data-ar="الأسعار">PRICING</a>
+    <a href="#about" data-en="ABOUT" data-ar="من نحن">ABOUT</a>
+    <a href="#contact" data-en="CONTACT" data-ar="تواصل معنا">CONTACT</a>
 
-      <button class="menu-btn" id="menuBtn"
-        aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    </nav>
-  </div>
+    <button class="language-button" id="languageButton" onclick="switchLanguage()">
+      العربية
+    </button>
+  </nav>
 </header>
 
 <main>
 
-<section class="hero" id="home">
-  <div class="container reveal">
-    <div class="eyebrow">Independent Creative Studio · Saudi Arabia</div>
+<div class="hero" id="home">
+  <div class="eyebrow" data-en="CREATIVE DIGITAL STUDIO" data-ar="استوديو إبداعي رقمي">CREATIVE DIGITAL STUDIO</div>
 
-    <h1>MAKE YOUR<br>
-      BRAND <span>MATTER.</span>
-    </h1>
+  <h1 data-en="MAKE YOUR BRAND MATTER." data-ar="اجعل علامتك التجارية مميزة.">
+    MAKE YOUR BRAND MATTER.
+  </h1>
 
-    <p>
-      We create meaningful digital content that captures attention,
-      builds identity and helps businesses stand out.
-    </p>
+  <p data-en="We help businesses stand out through creative content, powerful visuals and modern digital design." data-ar="نساعد الشركات على التميز من خلال المحتوى الإبداعي والتصاميم المميزة والحلول الرقمية الحديثة.">
+    We help businesses stand out through creative content, powerful visuals and modern digital design.
+  </p>
 
-    <div class="hero-bottom">
-      <a href="#contact" class="btn">START A PROJECT ↗</a>
-      <a href="#work" class="text-link">EXPLORE OUR WORK ↓</a>
-    </div>
-  </div>
-</section>
+  <a href="#contact" class="primary-button" data-en="START A PROJECT →" data-ar="ابدأ مشروعك ←">START A PROJECT →</a>
+</div>
 
-<section class="section" id="services">
-  <div class="container reveal">
-    <div class="section-label">01 — What we do</div>
-    <h2 class="section-title">CREATIVITY WITH A PURPOSE.</h2>
+<section id="services">
+  <div class="section-label" data-en="WHAT WE DO" data-ar="ماذا نقدم">WHAT WE DO</div>
+  <h2 class="section-title" data-en="OUR SERVICES." data-ar="خدماتنا.">OUR SERVICES.</h2>
 
-    <p class="section-description">
-      Every detail matters. We help businesses communicate
-      their value through thoughtful digital content.
-    </p>
-
-    <div class="services">
-      <article class="service-card">
-        <div class="service-number">01 / VIDEO</div>
-        <h3>Video Editing</h3>
-        <p>Short-form promotional videos, engaging reels,
-        subtitles and polished visual storytelling.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-number">02 / DESIGN</div>
-        <h3>Social Media Design</h3>
-        <p>Professional posts, stories and visual content
-        that make your brand recognizable.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-number">03 / STRATEGY</div>
-        <h3>Content Packages</h3>
-        <p>Organized content plans designed to give
-        your business a consistent online presence.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section portfolio" id="work">
-  <div class="container reveal">
-    <div class="section-label">02 — Selected concepts</div>
-    <h2 class="section-title">DESIGNED TO STAND OUT.</h2>
-
-    <p class="section-description">
-      A preview of the visual direction we can create for brands.
-    </p>
-
-    <div class="portfolio-grid">
-      <article class="project">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900"
-          alt="Minimal product branding concept">
-        <div class="project-info">
-          <h3>Brand Identity</h3>
-          <p>Branding · Creative Direction</p>
-        </div>
-      </article>
-
-      <article class="project">
-        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
-          alt="Restaurant content concept">
-        <div class="project-info">
-          <h3>Hospitality Content</h3>
-          <p>Photography · Social Media</p>
-        </div>
-      </article>
-
-      <article class="project">
-        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900"
-          alt="Watch product visual concept">
-        <div class="project-info">
-          <h3>Product Promotion</h3>
-          <p>Product Visuals · Advertising</p>
-        </div>
-      </article>
-
-      <article class="project">
-        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900"
-          alt="Fitness studio content concept">
-        <div class="project-info">
-          <h3>Fitness Content</h3>
-          <p>Creative Content · Branding</p>
-        </div>
-      </article>
-    </div>
-
-    <p class="project-note">
-      These are visual inspiration examples, not completed client projects.
-    </p>
-  </div>
-</section>
-
-<section class="section" id="pricing">
-  <div class="container reveal">
-    <div class="section-label">03 — Investment</div>
-    <h2 class="section-title">SIMPLE. TRANSPARENT. VALUABLE.</h2>
-
-    <p class="section-description">
-      Flexible starting packages for businesses looking
-      to improve their digital presence.
-    </p>
-
-    <div class="pricing-grid">
-
-      <article class="price-card">
-        <div class="plan">STARTER</div>
-        <div class="price">100 <small>SAR</small></div>
-        <p class="detail">Perfect for getting started.</p>
-
-        <ul>
-          <li>2 edited short videos</li>
-          <li>Basic subtitles</li>
-          <li>One revision per video</li>
-          <li>Digital delivery</li>
-        </ul>
-
-        <a href="#contact" class="btn">GET STARTED ↗</a>
-      </article>
-
-      <article class="price-card featured">
-        <div class="plan">GROWTH — POPULAR</div>
-        <div class="price">200 <small>SAR</small></div>
-        <p class="detail">For businesses ready to grow.</p>
-
-        <ul>
-          <li>4 edited short videos</li>
-          <li>Professional subtitles</li>
-          <li>Basic transitions</li>
-          <li>One revision per video</li>
-          <li>Digital delivery</li>
-        </ul>
-
-        <a href="#contact" class="btn">GET STARTED ↗</a>
-      </article>
-
-      <article class="price-card">
-        <div class="plan">WEEKLY</div>
-        <div class="price">250 <small>SAR</small></div>
-        <p class="detail">For consistent content.</p>
-
-        <ul>
-          <li>4 edited short videos</li>
-          <li>4 social media story designs</li>
-          <li>Professional subtitles</li>
-          <li>One revision per item</li>
-          <li>Digital delivery</li>
-        </ul>
-
-        <a href="#contact" class="btn">GET STARTED ↗</a>
-      </article>
-
-    </div>
-
-    <p class="project-note">
-      Introductory proposed prices. Final scope and turnaround
-      are agreed before each project.
-    </p>
-  </div>
-</section>
-
-<section class="section about" id="about">
-  <div class="container about-layout reveal">
-    <div>
-      <div class="section-label">04 — The studio</div>
-      <h2 class="section-title">WE BELIEVE IN THE POWER OF GOOD DESIGN.</h2>
-
-      <p>
-        VYRO is an independent creative studio focused on
-        helping businesses present themselves professionally
-        in the digital world.
+  <div class="services-grid">
+    <div class="service">
+      <span class="service-number">01 /</span>
+      <h3 data-en="Video Editing" data-ar="مونتاج الفيديو">Video Editing</h3>
+      <p data-en="Professional short-form videos designed to capture attention and grow your audience." data-ar="مونتاج احترافي للفيديوهات القصيرة لجذب الانتباه وتنمية جمهورك.">
+        Professional short-form videos designed to capture attention and grow your audience.
       </p>
-
-      <p>
-        Our approach is simple: understand the brand,
-        create thoughtful content and deliver work
-        that makes an impression.
-      </p>
-
-      <a href="#contact" class="text-link">LET'S CREATE SOMETHING ↗</a>
     </div>
 
-    <div class="about-visual">
-      <span>V.</span>
+    <div class="service">
+      <span class="service-number">02 /</span>
+      <h3 data-en="Social Media Design" data-ar="تصميم وسائل التواصل">Social Media Design</h3>
+      <p data-en="Clean, modern visuals that give your business a consistent identity." data-ar="تصاميم عصرية وأنيقة تمنح نشاطك التجاري هوية مميزة ومتناسقة.">
+        Clean, modern visuals that give your business a consistent identity.
+      </p>
+    </div>
+
+    <div class="service">
+      <span class="service-number">03 /</span>
+      <h3 data-en="Content Packages" data-ar="باقات المحتوى">Content Packages</h3>
+      <p data-en="Creative content solutions to help your brand stay active and visible online." data-ar="حلول محتوى إبداعية لمساعدة علامتك التجارية على الاستمرار والظهور عبر الإنترنت.">
+        Creative content solutions to help your brand stay active and visible online.
+      </p>
     </div>
   </div>
 </section>
 
-<section class="contact section" id="contact">
-  <div class="container reveal">
-    <div class="section-label">05 — Start a conversation</div>
+<section id="work">
+  <div class="section-label" data-en="SELECTED CONCEPTS" data-ar="نماذج إبداعية">SELECTED CONCEPTS</div>
+  <h2 class="section-title" data-en="OUR WORK." data-ar="أعمالنا.">OUR WORK.</h2>
 
-    <h2 class="section-title">YOUR NEXT BIG IDEA STARTS HERE.</h2>
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <h3 data-en="Brand Identity" data-ar="هوية العلامة التجارية">Brand Identity</h3>
+      <span data-en="Creative Direction" data-ar="التوجه الإبداعي">Creative Direction</span>
+    </div>
 
-    <p>
-      Have a project in mind? Tell us about your business
-      and what you would like to create.
-    </p>
+    <div class="portfolio-item">
+      <h3 data-en="Social Media" data-ar="وسائل التواصل">Social Media</h3>
+      <span data-en="Digital Design" data-ar="التصميم الرقمي">Digital Design</span>
+    </div>
 
-    <a class="btn"
-      href="mailto:vidvyro@gmail.com?subject=VYRO%20Project%20Enquiry">
-      EMAIL VYRO ↗
-    </a>
+    <div class="portfolio-item">
+      <h3 data-en="Digital Content" data-ar="المحتوى الرقمي">Digital Content</h3>
+      <span data-en="Visual Storytelling" data-ar="السرد البصري">Visual Storytelling</span>
+    </div>
   </div>
+
+  <p class="portfolio-note" data-en="Portfolio images are visual inspiration examples, not client projects." data-ar="صور معرض الأعمال هي أمثلة إلهامية وليست مشاريع منفذة لعملاء.">
+    Portfolio images are visual inspiration examples, not client projects.
+  </p>
+</section>
+
+<section id="pricing">
+  <div class="section-label" data-en="SIMPLE & TRANSPARENT" data-ar="واضحة وشفافة">SIMPLE & TRANSPARENT</div>
+  <h2 class="section-title" data-en="OUR PRICING." data-ar="أسعارنا.">OUR PRICING.</h2>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3 data-en="STARTER" data-ar="الأساسية">STARTER</h3>
+      <div class="price">100 <small>SAR</small></div>
+      <p data-en="Perfect for getting started." data-ar="مثالية للبدء.">Perfect for getting started.</p>
+      <ul>
+        <li data-en="2 edited short videos" data-ar="فيديوهان قصيران بعد المونتاج">2 edited short videos</li>
+        <li data-en="Professional editing" data-ar="مونتاج احترافي">Professional editing</li>
+        <li data-en="Social-ready format" data-ar="مقاسات مناسبة لوسائل التواصل">Social-ready format</li>
+      </ul>
+    </div>
+
+    <div class="price-card featured">
+      <h3 data-en="GROWTH" data-ar="النمو">GROWTH</h3>
+      <div class="price">200 <small>SAR</small></div>
+      <p data-en="For brands ready to grow." data-ar="للعلامات التجارية المستعدة للنمو.">For brands ready to grow.</p>
+      <ul>
+        <li data-en="4 edited short videos" data-ar="4 فيديوهات قصيرة بعد المونتاج">4 edited short videos</li>
+        <li data-en="Professional editing" data-ar="مونتاج احترافي">Professional editing</li>
+        <li data-en="Content optimization" data-ar="تحسين المحتوى">Content optimization</li>
+      </ul>
+    </div>
+
+    <div class="price-card">
+      <h3 data-en="WEEKLY" data-ar="الأسبوعية">WEEKLY</h3>
+      <div class="price">250 <small>SAR</small></div>
+      <p data-en="Stay consistent every week." data-ar="حافظ على نشاطك كل أسبوع.">Stay consistent every week.</p>
+      <ul>
+        <li data-en="4 edited short videos" data-ar="4 فيديوهات قصيرة بعد المونتاج">4 edited short videos</li>
+        <li data-en="4 story designs" data-ar="4 تصاميم للقصص">4 story designs</li>
+        <li data-en="Weekly content package" data-ar="باقة محتوى أسبوعية">Weekly content package</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label" data-en="WHO WE ARE" data-ar="من نحن">WHO WE ARE</div>
+  <h2 class="section-title" data-en="BUILT FOR BRANDS." data-ar="نصنع التميز للعلامات التجارية.">BUILT FOR BRANDS.</h2>
+
+  <p class="about-text" data-en="VYRO is a creative digital studio focused on helping businesses build a stronger online presence. We believe great design and creative content can make a real difference." data-ar="VYRO هو استوديو إبداعي رقمي يركز على مساعدة الشركات في بناء حضور أقوى عبر الإنترنت. نؤمن بأن التصميم المميز والمحتوى الإبداعي يمكن أن يصنعا فرقاً حقيقياً.">
+    VYRO is a creative digital studio focused on helping businesses build a stronger online presence. We believe great design and creative content can make a real difference.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-label" data-en="LET'S WORK TOGETHER" data-ar="لنعمل معاً">LET'S WORK TOGETHER</div>
+
+  <h2 class="section-title" data-en="HAVE A PROJECT?" data-ar="هل لديك مشروع؟">HAVE A PROJECT?</h2>
+
+  <p data-en="Tell us what you have in mind. Let's make it happen." data-ar="أخبرنا عن فكرتك، ولنحولها إلى واقع.">
+    Tell us what you have in mind. Let's make it happen.
+  </p>
+
+  <a href="mailto:vidvyro@gmail.com?subject=VYRO%20Project%20Enquiry" class="primary-button" data-en="EMAIL VYRO →" data-ar="راسل VYRO ←">
+    EMAIL VYRO →
+  </a>
 </section>
 
 </main>
 
 <footer>
-  <div class="container footer-content">
-    <a href="#home" class="logo">VYRO.</a>
-
-    <p>© <span id="year"></span> VYRO STUDIO. ALL RIGHTS RESERVED.</p>
-
-    <a href="#home" class="text-link">BACK TO TOP ↑</a>
-  </div>
+  <div class="logo">VYRO.</div>
+  <p>© 2026 VYRO. <span data-en="ALL RIGHTS RESERVED." data-ar="جميع الحقوق محفوظة.">ALL RIGHTS RESERVED.</span></p>
+  <p>vidvyro@gmail.com</p>
 </footer>
 
 <script>
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
+let currentLanguage = "en";
 
-menuBtn.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('active');
-  menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.textContent = open ? '×' : '☰';
-});
+function switchLanguage() {
+  currentLanguage = currentLanguage === "en" ? "ar" : "en";
 
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.textContent = '☰';
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+  document.body.classList.toggle("arabic", currentLanguage === "ar");
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + currentLanguage);
   });
-});
 
-document.getElementById('year').textContent =
-  new Date().getFullYear();
+  document.getElementById("languageButton").textContent =
+    currentLanguage === "en" ? "العربية" : "English";
+}
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
+function toggleMenu() {
+  document.getElementById("navigation").classList.toggle("open");
+}
+
+document.querySelectorAll("#navigation a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navigation").classList.remove("open");
   });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach(el => {
-  observer.observe(el);
 });
 </script>
 
